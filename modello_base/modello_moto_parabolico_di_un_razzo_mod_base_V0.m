@@ -3,32 +3,32 @@
 %possano raggiungere risultati realistici togliendo assunzione dopo
 %assunzione e aggiungendo variabili al modello.
 
-%assunzione 1) il razzo Ë considerato un punto materiale
-%assunzione 2) il razzo non Ë soggetto a momenti di forze 
-%assunzione 4) il razzo Ë soggetto alla forza di gravit‡ e alla resistenza
+%assunzione 1) il razzo √® considerato un punto materiale
+%assunzione 2) il razzo non √® soggetto a momenti di forze 
+%assunzione 4) il razzo √® soggetto alla forza di gravit√† e alla resistenza
 %dell'aria
-%assunzione 5) la velocit‡ inizale ha componenti non nulle lungo gli assi
+%assunzione 5) la velocit√† inizale ha componenti non nulle lungo gli assi
 %cartesiani "x" e "y". 
 %assunzione 6) si assume che il moto avvenga su una superficie
-%piatta(affinchË questa assunzione sia valida, bisogna considerare un
+%piatta(affinch√® questa assunzione sia valida, bisogna considerare un
 %punto di atterraggio non troppo lontano dal punto di partenza).
 %assunzione 7) si prende come riferimento il razzo SyLEx di ArianeGroup
-%assunzione 8) si assume costante l'accelerazione di gravit‡
-%assunzione 9) si assume che la velocit‡ del vento sia trascurabile
+%assunzione 8) si assume costante l'accelerazione di gravit√†
+%assunzione 9) si assume che la velocit√† del vento sia trascurabile
 
 clear, clc
 
-%velocit‡ iniziale in m/s (velocit‡ di SyLEx in t = 5 sec. I valori vengono
+%velocit√† iniziale in m/s (velocit√† di SyLEx in t = 5 sec. I valori vengono
 %utilizzati servono per migliorare il modello passo dopo passo.
 
 v0_x = 41.5;        %vel. iniziale lungo x
 v0_y = 470;         %vel. iniziale lungo y
-g_0 = 9.81;         %accelerazione di gravit‡ a quota zero.
+g_0 = 9.81;         %accelerazione di gravit√† a quota zero.
 diameter = 0.7;     %diametro del razzo
-A_cross = pi*(diameter^2);
+A_cross = pi*(diameter^2)/4;
 m_0 = 3300;         %massa totale in kg di SyLEx
 c_drag = 0.3;
-rho_0 = 1.225;                       %Densit‡ al suolo (kg/m^3)
+rho_0 = 1.225;                       %Densit√† al suolo (kg/m^3)
 
 t_span = 0:0.5:75;
 s_0 = [0; v0_x; 0; v0_y];
