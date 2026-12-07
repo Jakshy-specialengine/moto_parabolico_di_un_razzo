@@ -1,1 +1,1 @@
-Il file "modello_moto_parabolico_di_un_razzo è il MAIN. "equazioni_di_moto" è una function che viene richiamata nel MAIN.
+Il file "modello_moto_parabolico_di_un_razzo_mod_base_V0 è il MAIN. "equazioni_di_moto_mod_base_V0" è una function che viene richiamata nel MAIN.
