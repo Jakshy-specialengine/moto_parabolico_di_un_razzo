@@ -27,14 +27,14 @@ v0 = 0.1;
 v0_x = v0*cos(theta_0);
 v0_y = v0*sin(theta_0);
 
-t_span = 0:0.1:450;
+t_span = 0:5:450;
 s_0 = [0; v0_x; 0; v0_y];
 options = odeset('RelTol',1e-6);
 [T,S] = ode45(@(t,s) equazioni_di_moto_mod_avanzato_V1(t, s, m_0, c_drag, A_cross, rho_0, g_0, R_E, Thrust, m_rate), t_span, s_0, options);
 
 y_max = max(S(:,3));
 figure(1)
-plot(S(:,1),S(:,3))
+plot(S(:,1),S(:,3),'bo')
 xlabel('distanza orizzontale(m)')
 ylabel('quota(m)')
 
