@@ -1,2 +1,0 @@
-Il file che inizia con "modello_moto_parabolico" è il MAIN. Il file che inizia con "equazioni_di_moto" è una function che viene richiamata nel MAIN.
-Il modello non tiene conto della curvatura della Terra, e si assume una data velocità iniziale e spinta nulla.
