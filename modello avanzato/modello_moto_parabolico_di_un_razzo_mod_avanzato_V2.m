@@ -5,10 +5,10 @@
 
 %assunzione 1) il razzo è considerato un punto materiale
 %assunzione 2) il razzo non è soggetto a momenti di forze 
-%assunzione 4) il razzo è soggetto alla forza di gravità e alla resistenza
+%assunzione 3) il razzo è soggetto alla forza di gravità e alla resistenza
 %dell'aria
-%assunzione 5) si prende come riferimento il razzo SyLEx di ArianeGroup
-%assunzione 6) si assume che la velocità del vento sia trascurabile
+%assunzione 4) si prende come riferimento il razzo SyLEx di ArianeGroup
+%assunzione 5) si assume che la velocità del vento sia trascurabile
 
 clear, clc
 
