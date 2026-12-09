@@ -3,24 +3,24 @@
 %possano raggiungere risultati realistici togliendo assunzione dopo
 %assunzione e aggiungendo variabili al modello.
 
-%assunzione 1) il razzo √® considerato un punto materiale
-%assunzione 2) il razzo non √® soggetto a momenti di forze 
-%assunzione 3) il razzo √® soggetto alla forza di gravit√† e alla resistenza
+%assunzione 1) il razzo Ë considerato un punto materiale
+%assunzione 2) il razzo non Ë soggetto a momenti di forze 
+%assunzione 3) il razzo Ë soggetto alla forza di gravit‡ e alla resistenza
 %dell'aria
 %assunzione 4) si prende come riferimento il razzo SyLEx di ArianeGroup
-%assunzione 5) si assume che la velocit√† del vento sia trascurabile
+%assunzione 5) si assume che la velocit‡ del vento sia trascurabile
 
 clear, clc
 
-g_0 = 9.81;                 %accelerazione di gravit√† a quota zero.
+g_0 = 9.81;                 %accelerazione di gravit‡ a quota zero.
 R_E = 6378*(1e3);          %raggio della Terra in metri
-rho_0 = 1.225;              %Densit√† al suolo (kg/m^3)
+rho_0 = 1.225;              %Densit‡ al suolo (kg/m^3)
 diameter = 0.7;             %diametro del razzo
 A_cross = pi*(diameter^2)/4;  %area della sezione del razzo perpendicolare al vento relativo
 m_0 = 3300;                 %massa totale in kg di SyLEx
 Thrust = 325000;            %spinta massima del motore
 I_sp = 250;                 %impulso specifico in secondi
-m_rate = Thrust/(I_sp*g_0); %massa di propellente espulsa per unit√† di tempo
+m_rate = Thrust/(I_sp*g_0); %massa di propellente espulsa per unit‡ di tempo
 c_drag = 0.3;               %coefficiente di resistenza del razzo
 theta_0 = deg2rad(80);
 
@@ -29,7 +29,7 @@ s_0 = [0; 0; 0; 0];
 options = odeset('RelTol',1e-6);
 [T,S] = ode45(@(t,s) equazioni_di_moto_mod_avanzato_V2(t, s, m_0, c_drag, A_cross, rho_0, g_0, R_E, Thrust, m_rate, theta_0), t_span, s_0, options);
 
-y_max = max(S(:,3));
+[y_max,index_y_max] = max(S(:,3));
 figure(1)
 plot(S(:,1),S(:,3),'bo')
 xlabel('distanza orizzontale(m)')
@@ -43,6 +43,7 @@ plot(x_u, y_u, 'r-')
 title('traiettoria del razzo sulla superficie della Terra')
 xlim([-2*y_max 2*y_max]);
 ylim([-2*y_max 2*y_max]);
+
 
 %Individuazione del punto di atterraggio:
 err_vector_x = [];
@@ -67,8 +68,7 @@ end
 x_intersezione = x_int_vector(idx_best);
 y_intersezione = y_int_vector(idx_best);
 plot(x_intersezione, y_intersezione, 'go', 'MarkerSize', 10, 'LineWidth', 2)
-
-
+plot(S(index_y_max,1), y_max, 'ro', 'MarkerSize', 10, 'LineWidth', 2)
 
 
 
